@@ -1,0 +1,150 @@
+{{ define "main" }}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>{{ .Site.Params.siteName }}</h1>
+        <p class="hero-tagline">{{ .Site.Params.tagline }}</p>
+        <p class="hero-description">Find heartfelt wishes, touching messages, and perfect greetings for every special occasion in life. From birthdays to weddings, we've got you covered.</p>
+
+        <div class="hero-search">
+            <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" id="hero-search-input" placeholder="Search for wishes... e.g., birthday for son, wedding" autocomplete="off">
+            <div id="hero-search-results" class="search-results"></div>
+        </div>
+
+        <div class="hero-tags">
+            <a href="/birthday/wishes-for-son/" class="hero-tag">For Son</a>
+            <a href="/birthday/wishes-for-daughter/" class="hero-tag">For Daughter</a>
+            <a href="/birthday/wishes-for-friend/" class="hero-tag">For Friend</a>
+            <a href="/birthday/funny-wishes/" class="hero-tag">Funny</a>
+            <a href="/wedding/congratulations-messages/" class="hero-tag">Wedding</a>
+            <a href="/anniversary/romantic-wishes/" class="hero-tag">Anniversary</a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+    <h2 class="section-title">Browse by <span>Occasion</span></h2>
+    <div class="categories-grid">
+        <a href="/birthday/" class="category-card">
+            <span class="category-icon">&#127874;</span>
+            <span class="category-name">Birthday</span>
+        </a>
+        <a href="/wedding/" class="category-card">
+            <span class="category-icon">&#128141;</span>
+            <span class="category-name">Wedding</span>
+        </a>
+        <a href="/anniversary/" class="category-card">
+            <span class="category-icon">&#128149;</span>
+            <span class="category-name">Anniversary</span>
+        </a>
+        <a href="/graduation/" class="category-card">
+            <span class="category-icon">&#127891;</span>
+            <span class="category-name">Graduation</span>
+        </a>
+        <a href="/baby-shower/" class="category-card">
+            <span class="category-icon">&#128118;</span>
+            <span class="category-name">Baby Shower</span>
+        </a>
+        <a href="/valentines/" class="category-card">
+            <span class="category-icon">&#128152;</span>
+            <span class="category-name">Valentine's</span>
+        </a>
+        <a href="/mothers-day/" class="category-card">
+            <span class="category-icon">&#127799;</span>
+            <span class="category-name">Mother's Day</span>
+        </a>
+        <a href="/fathers-day/" class="category-card">
+            <span class="category-icon">&#128084;</span>
+            <span class="category-name">Father's Day</span>
+        </a>
+        <a href="/christmas/" class="category-card">
+            <span class="category-icon">&#127876;</span>
+            <span class="category-name">Christmas</span>
+        </a>
+    </div>
+</section>
+
+<!-- Latest Wishes -->
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="section-title">Latest <span>Wishes & Messages</span></h2>
+        <div class="cards-grid">
+            {{ range first 12 .Site.RegularPages }}
+            <a href="{{ .Permalink }}" class="card card-link">
+                <h3 class="card-title">{{ .Title }}</h3>
+                <p class="card-excerpt">{{ .Description | truncate 100 }}</p>
+                <div class="card-meta">
+                    {{ with .Params.categories }}
+                    <span class="card-category">{{ index . 0 }}</span>
+                    {{ end }}
+                </div>
+            </a>
+            {{ end }}
+        </div>
+        <div class="text-center mt-4">
+            <a href="/birthday/" class="view-all-btn">View All Wishes &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Birthday Wishes -->
+<section class="section">
+    <h2 class="section-title">Popular <span>Birthday Wishes</span></h2>
+    <div class="cards-grid">
+        {{ $popular := slice
+            "wishes-for-son"
+            "wishes-for-daughter"
+            "wishes-for-friend"
+            "wishes-for-mom"
+            "wishes-for-dad"
+            "wishes-for-husband"
+            "wishes-for-wife"
+            "funny-wishes"
+        }}
+        {{ range $popular }}
+        {{ $page := $.Site.GetPage (printf "/birthday/%s" .) }}
+        {{ with $page }}
+        <a href="{{ .Permalink }}" class="card card-link">
+            <h3 class="card-title">{{ .Title }}</h3>
+            <p class="card-excerpt">{{ .Description | truncate 100 }}</p>
+            <div class="card-meta">
+                <span class="card-category">Birthday</span>
+            </div>
+        </a>
+        {{ end }}
+        {{ end }}
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section section-alt">
+    <h2 class="section-title">Why Choose <span>OccasionWish</span></h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="feature-icon">&#9997;</span>
+            <h3>Heartfelt Messages</h3>
+            <p>Carefully crafted wishes that express your feelings perfectly for every occasion.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">&#128203;</span>
+            <h3>Easy to Copy</h3>
+            <p>One-click copy feature to easily share wishes via text, email, or social media.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">&#128161;</span>
+            <h3>Variety of Styles</h3>
+            <p>From funny to romantic, religious to inspirational - find your perfect tone.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">&#128276;</span>
+            <h3>Always Updated</h3>
+            <p>Fresh content added regularly for all occasions and celebrations.</p>
+        </div>
+    </div>
+</section>
+{{ end }}

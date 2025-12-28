@@ -1,0 +1,77 @@
+baseURL = "https://occasionwish.com/"
+languageCode = "en"
+title = "OccasionWish - Perfect Messages for Every Occasion"
+description = "Find the perfect wishes and messages for birthdays, weddings, anniversaries, and all life's special moments. Heartfelt, funny, and touching messages for every occasion."
+
+enableRobotsTXT = true
+relativeURLs = true
+
+[params]
+  siteName = "OccasionWish"
+  description = "Discover heartfelt wishes, messages, and greetings for every special occasion. From birthdays to weddings, find the perfect words to express your feelings."
+  author = "OccasionWish"
+  logo = "favicon.ico"
+  tagline = "Perfect Messages for Every Occasion"
+  primaryColor = "#9333ea"
+  secondaryColor = "#ec4899"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks]
+  birthday = "/birthday/:slug/"
+  wedding = "/wedding/:slug/"
+  anniversary = "/anniversary/:slug/"
+  graduation = "/graduation/:slug/"
+  baby-shower = "/baby-shower/:slug/"
+  valentines = "/valentines/:slug/"
+  mothers-day = "/mothers-day/:slug/"
+  fathers-day = "/fathers-day/:slug/"
+  christmas = "/christmas/:slug/"
+  new-year = "/new-year/:slug/"
+  thank-you = "/thank-you/:slug/"
+  get-well = "/get-well/:slug/"
+  sympathy = "/sympathy/:slug/"
+  retirement = "/retirement/:slug/"
+  congratulations = "/congratulations/:slug/"
+  good-morning = "/good-morning/:slug/"
+  good-night = "/good-night/:slug/"
+  miss-you = "/miss-you/:slug/"
+  love = "/love/:slug/"
+  friendship = "/friendship/:slug/"
+  easter = "/easter/:slug/"
+  thanksgiving = "/thanksgiving/:slug/"
+  halloween = "/halloween/:slug/"
+
+[minify]
+  minifyOutput = true
+
+[pagination]
+  pagerSize = 24
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = "categories"
+    weight = 100
+  [[related.indices]]
+    name = "tags"
+    weight = 80
